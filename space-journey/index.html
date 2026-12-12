@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050914">
+  <title>Space Journey — Ismayil Asgarov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="universe" id="universe">
+    <div class="space-backdrop" aria-hidden="true">
+      <div class="nebula-one"></div><div class="nebula-two"></div>
+      <div class="starfield-a"></div><div class="starfield-b"></div>
+      <div class="distant-galaxy"></div><div class="horizon-glow"></div>
+    </div>
+    <div class="shooting-stars" id="shootingStars" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="../index.html" aria-label="Back to main portfolio"><b>✳</b><span>ISMAYIL</span><span class="brand-muted"> / UNIVERSE</span></a>
+      <a href="../index.html" class="normal-version-btn">Normal Version</a>
+    </header>
+    <aside class="mission-ui" aria-label="Mission progress">
+      <div class="heading-row"><span>MISSION PROGRESS</span><span id="progressLabel">01 <i>/</i> 06</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="destination-list" id="destinationList"></div>
+    </aside>
+    <section class="scene" id="scene" data-state="exploring" aria-label="Space journey scene">
+      <div class="scene-vignette"></div>
+      <div class="planet-orbit orbit-outer"></div><div class="planet-orbit orbit-inner"></div>
+      <div class="destination-planet" id="destinationPlanet" data-theme="earth">
+        <div class="planet-atmosphere"></div><div class="planet-texture"></div>
+        <div class="planet-ring"></div>
+      </div>
+      <div class="ground" id="ground"><div class="ground-ridge"></div><div class="ground-grid"></div></div>
+      <div class="landing-pulse" id="landingPulse"></div>
+      <div class="astronaut" id="astronaut">
+        <div class="astronaut-pack"></div><div class="astro-helmet"><div class="helmet-glass"></div></div>
+        <div class="astro-body"></div><div class="astro-arm arm-left"></div><div class="astro-arm arm-right"></div>
+        <div class="astro-leg leg-left"></div><div class="astro-leg leg-right"></div>
+      </div>
+      <div class="rocket-wrap" id="rocketWrap">
+        <div class="rocket">
+          <div class="rocket-nose"></div>
+          <div class="rocket-body">
+            <div class="rocket-window"></div><div class="rocket-stripe"></div>
+            <div class="rocket-fin fin-left"></div><div class="rocket-fin fin-right"></div>
+          </div>
+          <div class="flame-rig" id="flameRig">
+            <svg class="flame-svg" viewBox="0 0 120 220" role="img" aria-label="Rocket flame">
+              <defs>
+                <linearGradient id="heatHalo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aefcff"/><stop offset=".55" stop-color="#64aaff" stop-opacity=".7"/><stop offset="1" stop-color="#7e54ff" stop-opacity="0"/></linearGradient>
+                <linearGradient id="outerFlameGrad" x1=".5" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="#9eefff"/><stop offset=".58" stop-color="#4d9cff"/><stop offset="1" stop-color="#7d55ef" stop-opacity=".15"/></linearGradient>
+                <linearGradient id="innerFlameGrad" x1=".5" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#fffbd1"/><stop offset=".7" stop-color="#ff9c55"/><stop offset="1" stop-color="#ff5b75" stop-opacity=".1"/></linearGradient>
+                <linearGradient id="coreFlameGrad" x1=".5" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#eaffff"/><stop offset="1" stop-color="#82cfff" stop-opacity=".2"/></linearGradient>
+                <filter id="flameSoftBlur"><feGaussianBlur stdDeviation="4.5"/></filter>
+                <filter id="haloBlur"><feGaussianBlur stdDeviation="12"/></filter>
+              </defs>
+              <ellipse class="f-halo" cx="60" cy="132" rx="48" ry="72" fill="url(#heatHalo)" filter="url(#haloBlur)"/>
+              <path class="f-outer" d="M60 14 C93 65 102 128 60 208 C18 128 27 65 60 14Z" fill="url(#outerFlameGrad)" filter="url(#flameSoftBlur)"/>
+              <path class="f-inner" d="M60 31 C82 77 90 130 60 196 C30 130 38 77 60 31Z" fill="url(#innerFlameGrad)"/>
+              <path class="f-core" d="M60 47 C72 91 78 137 60 181 C42 137 48 91 60 47Z" fill="url(#coreFlameGrad)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="flight-caption" id="flightCaption" aria-live="polite"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <article class="story-panel" id="storyPanel" aria-live="polite">
+        <div class="eyebrow"><span></span><strong id="eyebrowText"></strong></div>
+        <h1 id="storyTitle"></h1><p id="storyCopy"></p>
+        <div class="content-details" id="contentDetails"></div>
+        <div class="action-row">
+          <button class="primary-action" id="primaryAction" type="button"><span>Start Journey</span><b>↗</b></button>
+          <button class="return-button" id="returnButton" type="button" hidden>↶ Return to Earth</button>
+        </div>
+        <div class="interaction-hint" id="interactionHint">
+          <kbd class="keycap" id="interactionHintKey">ENTER</kbd><span id="interactionHintText">TO BEGIN · EXPLORE AT YOUR OWN PACE</span>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script src="js/destinations.js"></script>
+  <script src="js/dom.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/flightController.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

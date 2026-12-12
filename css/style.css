@@ -87,7 +87,10 @@ a {
 
 .nav {
     display: flex;
+    align-items: center;
     justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .nav__menu {
@@ -119,8 +122,8 @@ a {
     color: var(--color-primary-dark);
 }
 
-.nav__menu:has(.nav__link:hover) .nav__link--active:not(:hover),
-.nav__menu:has(.nav__link:focus-visible) .nav__link--active:not(:focus-visible) {
+.nav:has(.nav__link:hover) .nav__link--active:not(:hover),
+.nav:has(.nav__link:focus-visible) .nav__link--active:not(:focus-visible) {
     background: transparent;
     color: #fff;
 }
